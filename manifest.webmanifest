@@ -1,6 +1,6 @@
 {
-  "name": "Informe de inspección inicial de campo",
-  "short_name": "Informes",
+  "name": "Informes de inspección de campo",
+  "short_name": "Informes de Campo",
   "description": "Genera el informe de inspección en Excel desde tu plantilla.",
   "start_url": "./index.html",
   "scope": "./",
