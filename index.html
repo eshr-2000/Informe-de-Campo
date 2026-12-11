@@ -246,19 +246,18 @@
 
 <body>
   <main>
-    <h1>Informe de inspección inicial de campo</h1>
+    <h1>Dirección de Edificaciones y Permisos de Construcción</h1>
+    <h2>Informe de inspección inicial de campo</h2>
 
     <section>
       <h2>Cargar datos de una plantilla prellenada</h2>
-      <label>Opcional: elige una plantilla de Excel ya prellenada para rellenar el formulario. Solo se leen sus datos;
-        el informe siempre se genera con la plantilla incluida en la app.
+      <label>Opcional: elige una plantilla de Excel ya prellenada para rellenar el formulario.
         <input type="file" id="tpl" accept=".xlsx"></label>
       <div id="tplst" style="font-size:13px;color:var(--mu);margin-top:6px"></div>
     </section>
 
     <section>
-      <h2>Datos generales <span style="font-weight:400;color:var(--mu);font-size:12px">(se llenan con los datos de tu
-          plantilla; puedes cambiarlos)</span></h2>
+      <h2>Datos generales <span style="font-weight:400;color:var(--mu);font-size:12px">(se puede llenar con datos de una plantilla prellenada)</span></h2>
       <div class="g">
         <label>Nombre del propietario<input type="text" id="propietario"></label>
         <label>Representante legal<input type="text" id="representante"></label>
@@ -322,11 +321,11 @@
 
     <section>
       <h2>Fotografías adicionales <span style="font-weight:400;color:var(--mu);font-size:12px">(opcional)</span></h2>
-      <label>Agrega las fotos que necesites; puedes tocar varias veces para añadir más. Se unirán en un PDF aparte.
+      <label>Agrega las fotografías extras, se generará un archivo PDF adicional.
         <input type="file" accept="image/*" id="xf" multiple></label>
       <label style="margin-top:10px;max-width:240px">Fotos por página<select id="xpp" style="margin-top:3px;width:100%">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
           <option value="4">4</option>
         </select></label>
       <div class="th" id="xth"></div>
@@ -340,7 +339,7 @@
   </main>
   <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" hidden>
     <div class="dbox">
-      <p id="dlgt">¿Limpiar el formulario para hacer un nuevo informe? Se conserva la firma.</p>
+      <p id="dlgt">¿Quieres limpiar el formulario para hacer un nuevo informe?</p>
       <div class="dbt"><button type="button" id="dno">Cancelar</button><button type="button" id="dyes">Aceptar</button>
       </div>
     </div>
