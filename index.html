@@ -307,7 +307,7 @@
 <body>
   <main>
     <h1>Informe de inspección inicial de campo</h1>
-
+    <h5>Permisos de Construcción</h5>
     <section>
       <h2>Cargar datos de una plantilla prellenada</h2>
       <label>Opcional: elige una plantilla de Excel ya prellenada para rellenar el formulario. Solo se leen sus datos;
@@ -317,8 +317,7 @@
     </section>
 
     <section>
-      <h2>Datos generales <span style="font-weight:400;color:var(--mu);font-size:12px">(se llenan con los datos de tu
-          plantilla; puedes cambiarlos)</span></h2>
+      <h2>Datos generales <span style="font-weight:400;color:var(--mu);font-size:12px">(Se cargan los datos de la plantilla)</span></h2>
       <div class="g">
         <label>Nombre del propietario<input type="text" id="propietario"></label>
         <label>Representante legal<input type="text" id="representante"></label>
@@ -342,30 +341,30 @@
     <section>
       <h2>Imágenes</h2>
       <div class="g">
-        <div class="im"><label>Croquis / plano de la construcción<input type="file" accept="image/*"
+        <div class="im"><label>Croquis de la construcción<input type="file" accept="image/*"
               id="i0"></label><select id="m0" style="margin-top:6px">
-            <option value="fit" selected>Ajustar (se ve completa)</option>
-            <option value="fill">Llenar el recuadro (recorta bordes)</option>
+            <option value="fit" selected>Ajustar</option>
+            <option value="fill">Rellenar</option>
           </select><img id="p0" alt=""></div>
-        <div class="im"><label>Fotografía 1 (galería)<input type="file" accept="image/*" id="i1"></label>
+        <div class="im"><label>Fotografía 1<input type="file" accept="image/*" id="i1"></label>
           <button type="button" class="sec" id="b1">📷 Tomar foto</button><input type="file" accept="image/*"
             capture="environment" id="c1" hidden>
           <select id="m1" style="margin-top:6px">
-            <option value="fit">Ajustar (se ve completa)</option>
-            <option value="fill" selected>Llenar el recuadro (recorta bordes)</option>
+            <option value="fit">Ajustar</option>
+            <option value="fill" selected>Rellenar</option>
           </select><img id="p1" alt="">
         </div>
-        <div class="im"><label>Fotografía 2 (galería)<input type="file" accept="image/*" id="i2"></label>
+        <div class="im"><label>Fotografía 2<input type="file" accept="image/*" id="i2"></label>
           <button type="button" class="sec" id="b2">📷 Tomar foto</button><input type="file" accept="image/*"
             capture="environment" id="c2" hidden>
           <select id="m2" style="margin-top:6px">
-            <option value="fit">Ajustar (se ve completa)</option>
-            <option value="fill" selected>Llenar el recuadro (recorta bordes)</option>
+            <option value="fit">Ajustar</option>
+            <option value="fill" selected>Rellenar</option>
           </select><img id="p2" alt="">
         </div>
-        <div class="im"><label>Firma del profesional (queda guardada en este navegador)<input type="file"
+        <div class="im"><label>Firma del profesional<input type="file"
               accept="image/*" id="i3"></label>
-          <button type="button" class="sec" id="sgfirma">✍️ Firmar en pantalla</button>
+          <button type="button" class="sec" id="sgfirma">✍️ Firmar</button>
           <button type="button" class="sec" id="qf">Quitar firma guardada</button><img id="p3" alt="">
         </div>
       </div>
@@ -389,21 +388,22 @@
 
     <section>
       <h2>Fotografías adicionales <span style="font-weight:400;color:var(--mu);font-size:12px">(opcional)</span></h2>
-      <div style="font-size:12px;color:var(--mu)">Agrega las fotos que necesites; puedes tocar varias veces para añadir
-        más. Se unirán en un PDF aparte.</div>
+      <div style="font-size:12px;color:var(--mu)">Fotografías extras, se genera un segundo archivo PDF.</div>
       <input type="file" accept="image/*" id="xf" multiple hidden>
-      <button type="button" class="sec" id="gx">🖼️ Elegir de la galería</button> <button type="button" class="sec"
+      <button type="button" class="sec" id="gx">🖼️ Subir desde la galería</button> <button type="button" class="sec"
         id="bx">📷 Tomar foto</button><input type="file" accept="image/*" capture="environment" id="cx" hidden>
       <label style="margin-top:10px;max-width:240px">Fotos por página<select id="xpp" style="margin-top:3px;width:100%">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
           <option value="4">4</option>
         </select></label>
       <div class="th" id="xth"></div>
       <div id="xcount" style="font-size:13px;color:var(--mu);margin-top:6px"></div>
     </section>
 
-    <div class="bar"><button id="go">Generar archivos</button><button id="nw" type="button"
+    <div class="bar">
+      <button id="go">Generar archivos</button>
+      <button id="nw" type="button"
         title="Nuevo informe (limpia el formulario)" aria-label="Nuevo informe: limpiar el formulario">↻ Nuevo</button>
     </div>
     <div id="st"></div>
@@ -411,7 +411,7 @@
   </main>
   <div id="sgd" role="dialog" aria-modal="true" aria-labelledby="sgt" hidden>
     <div class="dbox">
-      <p id="sgt">Firma con el dedo dentro del recuadro</p><canvas id="sgc"></canvas>
+      <p id="sgt">Firma con dentro del recuadro</p><canvas id="sgc"></canvas>
       <div id="sgmsg" class="sgm"></div>
       <div class="dbt"><button type="button" id="sgb" class="sec">Borrar</button><button type="button" id="sgx"
           class="sec">Cancelar</button><button type="button" id="sga">Aceptar</button></div>
@@ -419,7 +419,7 @@
   </div>
   <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" hidden>
     <div class="dbox">
-      <p id="dlgt">¿Limpiar el formulario para hacer un nuevo informe? Se conserva la firma.</p>
+      <p id="dlgt">¿Quieres limpiar el formulario para hacer un nuevo informe?</p>
       <div class="dbt"><button type="button" id="dno">Cancelar</button><button type="button" id="dyes">Aceptar</button>
       </div>
     </div>
@@ -457,7 +457,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const PREFIJO_INFORME = 'PER INFTE CAM';
 
     /* Versión que se muestra al final de la página. Súbela con cada cambio (y cambia también CACHE en sw.js). */
-    const VERSION = 'v7 · 10/12/2026';
+    const VERSION = 'v8 · 10/12/2026';
 
     /* Tipos de solicitud: [nombre que se muestra, celda donde va la "X"] */
     const TIPOS = [['Construcción existente', 'D14'], ['Remodelación', 'F14'], ['Renovación de permiso', 'J14'], ['Ampliación', 'M14'], ['Construcción nueva', 'D16'], ['Regularización', 'F16'], ['Demolición', 'J16'], ['Modif. de proyecto', 'M16']];
