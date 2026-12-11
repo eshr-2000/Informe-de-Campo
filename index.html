@@ -389,10 +389,11 @@
 
     <section>
       <h2>Fotografías adicionales <span style="font-weight:400;color:var(--mu);font-size:12px">(opcional)</span></h2>
-      <label>Agrega las fotos que necesites; puedes tocar varias veces para añadir más. Se unirán en un PDF aparte.
-        <input type="file" accept="image/*" id="xf" multiple></label>
-      <button type="button" class="sec" id="bx">📷 Tomar foto</button><input type="file" accept="image/*"
-        capture="environment" id="cx" hidden>
+      <div style="font-size:12px;color:var(--mu)">Agrega las fotos que necesites; puedes tocar varias veces para añadir
+        más. Se unirán en un PDF aparte.</div>
+      <input type="file" accept="image/*" id="xf" multiple hidden>
+      <button type="button" class="sec" id="gx">🖼️ Elegir de la galería</button> <button type="button" class="sec"
+        id="bx">📷 Tomar foto</button><input type="file" accept="image/*" capture="environment" id="cx" hidden>
       <label style="margin-top:10px;max-width:240px">Fotos por página<select id="xpp" style="margin-top:3px;width:100%">
           <option value="1">1</option>
           <option value="2" selected>2</option>
@@ -456,7 +457,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const PREFIJO_INFORME = 'PER INFTE CAM';
 
     /* Versión que se muestra al final de la página. Súbela con cada cambio (y cambia también CACHE en sw.js). */
-    const VERSION = 'v6 · 10/12/2026';
+    const VERSION = 'v7 · 10/12/2026';
 
     /* Tipos de solicitud: [nombre que se muestra, celda donde va la "X"] */
     const TIPOS = [['Construcción existente', 'D14'], ['Remodelación', 'F14'], ['Renovación de permiso', 'J14'], ['Ampliación', 'M14'], ['Construcción nueva', 'D16'], ['Regularización', 'F16'], ['Demolición', 'J16'], ['Modif. de proyecto', 'M16']];
@@ -648,6 +649,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       $('st').textContent = bad.length ? 'No se pudieron leer estas fotos y no se agregaron: ' + bad.join(', ') + '. Pueden estar dañadas, vacías, sin descargar de la nube o en un formato no compatible (por ejemplo HEIC).' : '';
     }
     $('xf').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; await agregarExtra(fs); };
+    $('gx').onclick = () => $('xf').click();
     $('bx').onclick = () => $('cx').click();
     $('cx').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; await agregarExtra(fs); };
 
