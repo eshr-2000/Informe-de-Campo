@@ -538,7 +538,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       $('tpl').value = ''; $('tplst').textContent = bundled ? '' : $('tplst').textContent;
       limpiarErr();extra.length=0;renderExtra(); $('st').textContent = ''; window.scrollTo(0, 0);
     };
-    const REQ=[['propietario','Propietario'],['direccion','Dirección del proyecto'],['expediente','No. de expediente'],['clave','Clave catastral'],['fingreso','Fecha de ingreso'],['zona','Zonificación']];
+    const REQ=[['propietario','Propietario'],['informe','No. de informe'],['direccion','Dirección del proyecto'],['expediente','No. de expediente'],['clave','Clave catastral'],['fingreso','Fecha de ingreso'],['zona','Zonificación']];
 const limpiarErr=()=>document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
 document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('err'));
 $('tipos').addEventListener('change',()=>$('tipos').classList.remove('err'));
