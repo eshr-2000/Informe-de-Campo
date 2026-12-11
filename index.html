@@ -239,6 +239,8 @@
       color: var(--tx);
       border: 1px solid var(--bd)
     }
+    input.err,textarea.err{border-color:#d93025;box-shadow:0 0 0 1px #d93025}
+    #tipos.err{outline:1px solid #d93025;outline-offset:4px;border-radius:8px}
   </style>
 </head>
 
@@ -534,11 +536,26 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       TIPOS.forEach((t, i) => { $('t' + i).checked = false; });
       [0, 1, 2].forEach(i => { files[i] = null; $('i' + i).value = ''; $('p' + i).removeAttribute('src'); });
       $('tpl').value = ''; $('tplst').textContent = bundled ? '' : $('tplst').textContent;
-      extra.length = 0; renderExtra(); $('st').textContent = ''; window.scrollTo(0, 0);
+      limpiarErr();extra.length=0;renderExtra(); $('st').textContent = ''; window.scrollTo(0, 0);
     };
+    const REQ=[['propietario','Propietario'],['direccion','Dirección del proyecto'],['expediente','No. de expediente'],['clave','Clave catastral'],['fingreso','Fecha de ingreso'],['zona','Zonificación']];
+const limpiarErr=()=>document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
+document.addEventListener('input',e=>e.target.classList&&e.target.classList.remove('err'));
+$('tipos').addEventListener('change',()=>$('tipos').classList.remove('err'));
+function validar(){
+  limpiarErr();
+  const falta=REQ.filter(([id])=>!$(id).value.trim()),sinTipo=!TIPOS.some((t,i)=>$('t'+i).checked);
+  if(!falta.length&&!sinTipo)return true;
+  falta.forEach(([id])=>$(id).classList.add('err'));if(sinTipo)$('tipos').classList.add('err');
+  const nom=falta.map(x=>x[1]);if(sinTipo)nom.push('Tipo de solicitud (marca al menos uno)');
+  $('st').textContent='Faltan datos obligatorios: '+nom.join(', ')+'.';
+  (falta.length?$(falta[0][0]):$('tipos')).scrollIntoView({behavior:'smooth',block:'center'});
+  return false;
+}
     $('go').onclick = async () => {
       const st = $('st'), btn = $('go');
       if (!tplBuf) { st.textContent = 'No hay plantilla disponible. Selecciona una plantilla de Excel.'; return; }
+      if(!validar())return;
       btn.disabled = true; st.textContent = 'Generando archivos…';
       try {
         const src = await JSZip.loadAsync(tplBuf), zip = new JSZip(), sp = 'xl/worksheets/sheet1.xml';
